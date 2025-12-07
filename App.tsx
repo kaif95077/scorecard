@@ -12,9 +12,9 @@ const App: React.FC = () => {
     leagueId: 'uefa_cl',
     homeTeam: 'real-madrid', // These IDs are less relevant now that we have full objects below
     awayTeam: 'man-city',
-    homeScore: 1,
-    awayScore: 1,
-    time: '36',
+    homeScore: 0,
+    awayScore: 0,
+    time: '00',
     isFullTime: false,
     matchStatus: '1ST HALF',
   });
