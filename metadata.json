@@ -1,0 +1,5 @@
+{
+  "name": "ScoreFlash",
+  "description": "A broadcast-quality sports graphics generator. Create TV-style scoreboards for Premier League, Champions League, and La Liga and export them as images.",
+  "requestFramePermissions": []
+}
