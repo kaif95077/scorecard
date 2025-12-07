@@ -1,5 +1,5 @@
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { ControlPanel } from './components/ControlPanel';
 import { ScoreboardPreview } from './components/ScoreboardPreview';
 import { MatchState, TeamData } from './types';
@@ -7,22 +7,73 @@ import { TEAMS } from './constants';
 import { MonitorPlay } from 'lucide-react';
 
 const App: React.FC = () => {
-  // Initial Match State
-  const [matchState, setMatchState] = useState<MatchState>({
-    leagueId: 'uefa_cl',
-    homeTeam: 'real-madrid', // These IDs are less relevant now that we have full objects below
-    awayTeam: 'man-city',
-    homeScore: 0,
-    awayScore: 0,
-    time: '00',
-    isFullTime: false,
-    matchStatus: '1ST HALF',
+  // --- STATE INITIALIZATION WITH LOCAL STORAGE PERSISTENCE ---
+
+  // Initialize Match State from Local Storage or Default
+  const [matchState, setMatchState] = useState<MatchState>(() => {
+    try {
+      const saved = localStorage.getItem('scoreflash_match_state');
+      return saved ? JSON.parse(saved) : {
+        leagueId: 'uefa_cl',
+        homeTeam: 'real-madrid', 
+        awayTeam: 'man-city',
+        homeScore: 0,
+        awayScore: 0,
+        time: '00',
+        isFullTime: false,
+        matchStatus: '1ST HALF',
+      };
+    } catch (e) {
+      console.warn("Failed to load match state", e);
+      return {
+        leagueId: 'uefa_cl',
+        homeTeam: 'real-madrid',
+        awayTeam: 'man-city',
+        homeScore: 0,
+        awayScore: 0,
+        time: '00',
+        isFullTime: false,
+        matchStatus: '1ST HALF',
+      };
+    }
   });
 
-  // Fully Editable Team States
-  // Initializing with data from TEAMS but allowing overrides
-  const [homeTeam, setHomeTeam] = useState<TeamData>(TEAMS['real-madrid']);
-  const [awayTeam, setAwayTeam] = useState<TeamData>(TEAMS['man-city']);
+  // Initialize Home Team from Local Storage or Default
+  const [homeTeam, setHomeTeam] = useState<TeamData>(() => {
+    try {
+      const saved = localStorage.getItem('scoreflash_home_team');
+      return saved ? JSON.parse(saved) : TEAMS['real-madrid'];
+    } catch (e) {
+       return TEAMS['real-madrid'];
+    }
+  });
+
+  // Initialize Away Team from Local Storage or Default
+  const [awayTeam, setAwayTeam] = useState<TeamData>(() => {
+    try {
+      const saved = localStorage.getItem('scoreflash_away_team');
+      return saved ? JSON.parse(saved) : TEAMS['man-city'];
+    } catch (e) {
+      return TEAMS['man-city'];
+    }
+  });
+
+  // --- PERSISTENCE EFFECTS ---
+  
+  // Save Match State whenever it changes
+  useEffect(() => {
+    localStorage.setItem('scoreflash_match_state', JSON.stringify(matchState));
+  }, [matchState]);
+
+  // Save Home Team whenever it changes
+  useEffect(() => {
+    localStorage.setItem('scoreflash_home_team', JSON.stringify(homeTeam));
+  }, [homeTeam]);
+
+  // Save Away Team whenever it changes
+  useEffect(() => {
+    localStorage.setItem('scoreflash_away_team', JSON.stringify(awayTeam));
+  }, [awayTeam]);
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-200 font-sans selection:bg-indigo-500/30">
@@ -45,7 +96,7 @@ const App: React.FC = () => {
              <span className="hover:text-white cursor-pointer transition-colors">Documentation</span>
              <span className="hover:text-white cursor-pointer transition-colors">Templates</span>
              <a href="#" className="px-4 py-2 rounded-full bg-slate-800 hover:bg-slate-700 text-white transition-all border border-slate-700">
-               v1.1.0
+               v1.2.0
              </a>
           </div>
         </div>
@@ -82,8 +133,8 @@ const App: React.FC = () => {
                    <p className="text-xs text-slate-400">Changes reflect instantly on the canvas without refresh.</p>
                 </div>
                 <div className="bg-slate-900/50 p-4 rounded-lg border border-slate-800 hover:border-indigo-500/30 transition-colors">
-                   <h3 className="font-semibold text-white mb-1">Broadcast Quality</h3>
-                   <p className="text-xs text-slate-400">Optimized CSS layouts mimicking top-tier TV productions.</p>
+                   <h3 className="font-semibold text-white mb-1">Auto-Save</h3>
+                   <p className="text-xs text-slate-400">Your selections are saved automatically to your browser.</p>
                 </div>
                 <div className="bg-slate-900/50 p-4 rounded-lg border border-slate-800 hover:border-indigo-500/30 transition-colors">
                    <h3 className="font-semibold text-white mb-1">Custom Teams</h3>
