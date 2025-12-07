@@ -1,3 +1,5 @@
+
+
 import { LeagueTheme, TeamData } from './types';
 
 export const LEAGUES: Record<string, LeagueTheme> = {
@@ -425,6 +427,19 @@ export const TEAMS: Record<string, TeamData> = {
   'monaco': { id: 'monaco', name: 'AS Monaco', shortCode: 'ASM', primaryColor: '#E32128', logoUrl: 'https://crests.football-data.org/548.svg' },
   'lille': { id: 'lille', name: 'Lille OSC', shortCode: 'LOSC', primaryColor: '#E01E13', logoUrl: 'https://crests.football-data.org/521.svg' },
   'lens': { id: 'lens', name: 'RC Lens', shortCode: 'RCL', primaryColor: '#F5D300', logoUrl: 'https://crests.football-data.org/546.svg' },
+  'nice': { id: 'nice', name: 'OGC Nice', shortCode: 'OGCN', primaryColor: '#DA291C', logoUrl: 'https://crests.football-data.org/522.svg' },
+  'rennes': { id: 'rennes', name: 'Stade Rennais', shortCode: 'SRFC', primaryColor: '#DA291C', logoUrl: 'https://crests.football-data.org/529.svg' },
+  'nantes': { id: 'nantes', name: 'FC Nantes', shortCode: 'FCN', primaryColor: '#F4C430', logoUrl: 'https://crests.football-data.org/543.svg' },
+  'strasbourg': { id: 'strasbourg', name: 'Strasbourg', shortCode: 'RCSA', primaryColor: '#0093E9', logoUrl: 'https://crests.football-data.org/576.svg' },
+  'brest': { id: 'brest', name: 'Stade Brestois', shortCode: 'SB29', primaryColor: '#E30613', logoUrl: 'https://crests.football-data.org/512.svg' },
+  'toulouse': { id: 'toulouse', name: 'Toulouse FC', shortCode: 'TFC', primaryColor: '#8246AF', logoUrl: 'https://crests.football-data.org/511.svg' },
+  'auxerre': { id: 'auxerre', name: 'AJ Auxerre', shortCode: 'AJA', primaryColor: '#005CA9', logoUrl: 'https://crests.football-data.org/519.svg' },
+  'angers': { id: 'angers', name: 'Angers SCO', shortCode: 'SCO', primaryColor: '#000000', logoUrl: 'https://crests.football-data.org/532.svg' },
+  'le-havre': { id: 'le-havre', name: 'Le Havre', shortCode: 'HAC', primaryColor: '#87CEEB', logoUrl: 'https://crests.football-data.org/538.svg' },
+  'lorient': { id: 'lorient', name: 'FC Lorient', shortCode: 'FCL', primaryColor: '#F58113', logoUrl: 'https://crests.football-data.org/525.svg' },
+  'metz': { id: 'metz', name: 'FC Metz', shortCode: 'FCM', primaryColor: '#841E3D', logoUrl: 'https://crests.football-data.org/545.svg' },
+  'saint-etienne': { id: 'saint-etienne', name: 'Saint-Étienne', shortCode: 'ASSE', primaryColor: '#008040', logoUrl: 'https://crests.football-data.org/527.svg' },
+  'paris-fc': { id: 'paris-fc', name: 'Paris FC', shortCode: 'PFC', primaryColor: '#0F2C55', logoUrl: 'https://upload.wikimedia.org/wikipedia/en/d/db/Paris_FC_logo.svg' },
 
   // --- MLS & USA ---
   'inter-miami': { id: 'inter-miami', name: 'Inter Miami', shortCode: 'MIA', primaryColor: '#F7B5CD', logoUrl: 'https://upload.wikimedia.org/wikipedia/en/thumb/5/5c/Inter_Miami_CF_logo.svg/1200px-Inter_Miami_CF_logo.svg.png' },

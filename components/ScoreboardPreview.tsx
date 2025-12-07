@@ -1,6 +1,8 @@
+
+
 import React, { useRef } from 'react';
 import { MatchState, LeagueTheme, TeamData } from '../types';
-import { UEFALayout, PremierLeagueLayout, LaLigaLayout } from './LeagueLayouts';
+import { UEFALayout, PremierLeagueLayout, LaLigaLayout, Ligue1Layout } from './LeagueLayouts';
 import { LEAGUES } from '../constants';
 import { Download } from 'lucide-react';
 
@@ -66,6 +68,10 @@ export const ScoreboardPreview: React.FC<PreviewProps> = ({ match, homeTeam, awa
       case 'wsl':
         return <PremierLeagueLayout match={match} homeTeam={homeTeam} awayTeam={awayTeam} theme={currentTheme} />;
       
+      case 'ligue_1':
+      case 'prem_ligue_w':
+        return <Ligue1Layout match={match} homeTeam={homeTeam} awayTeam={awayTeam} theme={currentTheme} />;
+
       case 'laliga':
       case 'laliga2':
       case 'liga_mx':

@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import { ControlPanel } from './components/ControlPanel';
 import { ScoreboardPreview } from './components/ScoreboardPreview';
@@ -15,6 +16,7 @@ const App: React.FC = () => {
     awayScore: 1,
     time: '36',
     isFullTime: false,
+    matchStatus: '1ST HALF',
   });
 
   // Fully Editable Team States

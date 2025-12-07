@@ -29,4 +29,5 @@ export interface MatchState {
   awayScore: number;
   time: string;
   isFullTime: boolean;
+  matchStatus: string; // Added back for 1st/2nd Half text
 }

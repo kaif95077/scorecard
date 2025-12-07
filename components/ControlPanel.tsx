@@ -1,7 +1,8 @@
+
 import React, { useState, useEffect } from 'react';
 import { MatchState, TeamData } from '../types';
 import { LEAGUES, TEAM_LIST } from '../constants';
-import { Settings2, Hash, ChevronDown, ChevronUp, Edit3, Upload } from 'lucide-react';
+import { Settings2, Hash, ChevronDown, ChevronUp, Edit3, Upload, Clock } from 'lucide-react';
 
 interface ControlPanelProps {
   match: MatchState;
@@ -187,6 +188,26 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
                 {league.name}
               </option>
             ))}
+          </select>
+        </div>
+        
+        {/* Match Status */}
+        <div className="space-y-2">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-1">
+             <Clock size={12} /> Match Period
+          </label>
+          <select
+            value={match.matchStatus}
+            onChange={(e) => handleChange('matchStatus', e.target.value)}
+            className="w-full bg-slate-900 border border-slate-600 rounded-lg px-4 py-2 text-white focus:ring-2 focus:ring-indigo-500 outline-none"
+          >
+            <option value="">(None)</option>
+            <option value="1ST HALF">1st Half</option>
+            <option value="2ND HALF">2nd Half</option>
+            <option value="HALF TIME">Half Time</option>
+            <option value="FULL TIME">Full Time</option>
+            <option value="EXTRA TIME">Extra Time</option>
+            <option value="PENALTIES">Penalties</option>
           </select>
         </div>
 
