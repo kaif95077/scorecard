@@ -93,22 +93,22 @@ export const UEFALayout: React.FC<LayoutProps> = ({ match, homeTeam, awayTeam, t
             
             {/* Match Status Text - Centered Above - NOW #DAE700 */}
             {match.matchStatus && (
-               <div className="mb-2 text-black font-black uppercase tracking-widest text-lg drop-shadow-sm bg-[#DAE700] px-4 py-1 rounded-full border border-white/10 shadow-[0_0_15px_rgba(218,231,0,0.4)]">
+               <div className="mb-2 text-black font-black uppercase tracking-widest text-lg drop-shadow-sm bg-[#DAE700] px-4 py-1 rounded-full border border-white/10 shadow-[0_0_15px_rgba(218,231,0,0.4)] text-center">
                  {match.matchStatus}
                </div>
             )}
 
             {/* SOLID GRADIENT & CURVED CORNERS */}
-            <div className="flex items-stretch shadow-2xl rounded-2xl overflow-hidden border border-white/20 bg-gradient-to-b from-[#142440] to-[#0a1220] ring-1 ring-black/20">
+            <div className="flex items-stretch shadow-2xl rounded-2xl overflow-hidden border border-white/20 bg-gradient-to-b from-[#142440] to-[#0a1220] ring-1 ring-black/20 w-full max-w-[900px]">
                 
-                {/* Home Team */}
-                <div className="flex items-center px-4 py-4 gap-2 min-w-[160px] justify-end border-r border-white/10">
+                {/* Home Team - Added flex-1 and basis-0 to force perfect symmetry */}
+                <div className="flex-1 basis-0 flex items-center px-4 py-4 gap-2 min-w-[160px] justify-end border-r border-white/10">
                     <span className="text-3xl font-bold tracking-widest text-white uppercase drop-shadow-lg">{homeTeam.shortCode}</span>
                     <TeamLogo team={homeTeam} size="lg" />
                 </div>
 
                 {/* Score Center - NOW #DAE700 - REMOVED INSET SHADOW */}
-                <div className="flex flex-col items-center justify-center min-w-[120px] bg-[#DAE700] px-4 py-3">
+                <div className="flex flex-col items-center justify-center min-w-[120px] bg-[#DAE700] px-4 py-3 shrink-0">
                      <div className="flex items-center gap-3 text-5xl font-black text-black tabular-nums leading-none">
                         <span>{match.homeScore}</span>
                         <span className="text-black/40 text-3xl">-</span>
@@ -116,15 +116,15 @@ export const UEFALayout: React.FC<LayoutProps> = ({ match, homeTeam, awayTeam, t
                      </div>
                 </div>
 
-                {/* Away Team */}
-                <div className="flex items-center px-4 py-4 gap-2 min-w-[160px] justify-start border-l border-white/10">
+                {/* Away Team - Added flex-1 and basis-0 to force perfect symmetry */}
+                <div className="flex-1 basis-0 flex items-center px-4 py-4 gap-2 min-w-[160px] justify-start border-l border-white/10">
                     <TeamLogo team={awayTeam} size="lg" />
                     <span className="text-3xl font-bold tracking-widest text-white uppercase drop-shadow-lg">{awayTeam.shortCode}</span>
                 </div>
             </div>
             
             {/* Lower Third / Sponsor Space */}
-            <div className="mt-3 text-white/40 text-xs tracking-[0.2em] uppercase font-bold">
+            <div className="mt-3 text-white/40 text-xs tracking-[0.2em] uppercase font-bold text-center">
                 Official Broadcast Graphic
             </div>
         </div>
@@ -222,13 +222,13 @@ export const Ligue1Layout: React.FC<LayoutProps> = ({ match, homeTeam, awayTeam,
                  style={{ borderColor: theme.colors.primary }}>
                 
                 {/* Home Team - Tight gap */}
-                <div className="flex-1 flex items-center justify-end px-6 gap-3">
+                <div className="flex-1 flex items-center justify-end px-6 gap-3 basis-0">
                     <span className="text-5xl font-black uppercase tracking-tighter text-white drop-shadow-md">{homeTeam.shortCode}</span>
                     <TeamLogo team={homeTeam} size="lg" />
                 </div>
 
                 {/* Score Center - Glassy/Dark with simple text */}
-                <div className="px-6 flex items-center justify-center bg-white/5 backdrop-blur-sm border-x border-white/10">
+                <div className="px-6 flex items-center justify-center bg-white/5 backdrop-blur-sm border-x border-white/10 shrink-0">
                     <div className="flex items-center gap-3 text-6xl font-black text-white leading-none">
                         <span>{match.homeScore}</span>
                         <span className="text-3xl opacity-50 text-[#DAE700]">-</span>
@@ -237,7 +237,7 @@ export const Ligue1Layout: React.FC<LayoutProps> = ({ match, homeTeam, awayTeam,
                 </div>
 
                 {/* Away Team - Tight gap */}
-                <div className="flex-1 flex items-center justify-start px-6 gap-3">
+                <div className="flex-1 flex items-center justify-start px-6 gap-3 basis-0">
                     <TeamLogo team={awayTeam} size="lg" />
                     <span className="text-5xl font-black uppercase tracking-tighter text-white drop-shadow-md">{awayTeam.shortCode}</span>
                 </div>
@@ -277,18 +277,18 @@ export const LaLigaLayout: React.FC<LayoutProps> = ({ match, homeTeam, awayTeam,
              <div className="relative z-10 flex items-center h-24 bg-[#111] text-white rounded-2xl overflow-hidden border-b-4 shadow-[0_20px_50px_-10px_rgba(0,0,0,0.6)] min-w-[600px] ring-1 ring-white/10" style={{borderColor: theme.colors.primary}}>
                 
                 {/* Logo Home */}
-                <div className="w-24 h-full flex items-center justify-center bg-zinc-900 relative border-r border-white/5">
+                <div className="w-24 h-full flex items-center justify-center bg-zinc-900 relative border-r border-white/5 shrink-0">
                     <div className="absolute inset-y-0 left-0 w-2" style={{backgroundColor: homeTeam.primaryColor}}></div>
                     <TeamLogo team={homeTeam} size="lg" />
                 </div>
                 
                 {/* Home Name - Reduced Padding */}
-                <div className="flex-1 px-3 text-right bg-gradient-to-r from-zinc-900 to-zinc-800 h-full flex items-center justify-end">
+                <div className="flex-1 px-3 text-right bg-gradient-to-r from-zinc-900 to-zinc-800 h-full flex items-center justify-end basis-0">
                     <span className="text-4xl font-black uppercase tracking-wider">{homeTeam.shortCode}</span>
                 </div>
 
                 {/* Score Box - Solid Color */}
-                <div className="h-full px-8 flex flex-col items-center justify-center text-black clip-path-slant mx-0 relative z-20 min-w-[140px]" style={{backgroundColor: theme.colors.primary}}>
+                <div className="h-full px-8 flex flex-col items-center justify-center text-black clip-path-slant mx-0 relative z-20 min-w-[140px] shrink-0" style={{backgroundColor: theme.colors.primary}}>
                      <div className="flex items-center justify-center leading-none">
                         <span className="text-5xl font-black">{match.homeScore}</span>
                         <span className="mx-2 text-3xl opacity-60 font-bold">-</span>
@@ -297,12 +297,12 @@ export const LaLigaLayout: React.FC<LayoutProps> = ({ match, homeTeam, awayTeam,
                 </div>
 
                 {/* Away Name - Reduced Padding */}
-                <div className="flex-1 px-3 text-left bg-gradient-to-l from-zinc-900 to-zinc-800 h-full flex items-center justify-start">
+                <div className="flex-1 px-3 text-left bg-gradient-to-l from-zinc-900 to-zinc-800 h-full flex items-center justify-start basis-0">
                     <span className="text-4xl font-black uppercase tracking-wider">{awayTeam.shortCode}</span>
                 </div>
 
                  {/* Logo Away */}
-                 <div className="w-24 h-full flex items-center justify-center bg-zinc-900 relative border-l border-white/5">
+                 <div className="w-24 h-full flex items-center justify-center bg-zinc-900 relative border-l border-white/5 shrink-0">
                     <div className="absolute inset-y-0 right-0 w-2" style={{backgroundColor: awayTeam.primaryColor}}></div>
                     <TeamLogo team={awayTeam} size="lg" />
                 </div>

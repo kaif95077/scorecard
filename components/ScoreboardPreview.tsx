@@ -37,6 +37,9 @@ export const ScoreboardPreview: React.FC<PreviewProps> = ({ match, homeTeam, awa
         backgroundColor: null, // Transparent background
         imageTimeout: 20000, // Wait longer for external images
         logging: true,
+        // Crucial settings for consistent capture across devices
+        windowWidth: 1920,
+        windowHeight: 1080,
         // Crucial for Vercel/Production: Modify the clone to stop animations and force layout
         onclone: (clonedDoc: Document) => {
           const element = clonedDoc.querySelector('#scoreboard-capture-area') as HTMLElement;
