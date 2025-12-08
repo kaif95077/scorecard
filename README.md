@@ -1,20 +1,33 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
 
-# Run and deploy your AI Studio app
+# ScoreFlash - Broadcast Graphics Generator
 
-This contains everything you need to run your app locally.
+ScoreFlash is a web-based tool for generating high-quality, broadcast-style sports scoreboards for various football leagues (UEFA Champions League, Premier League, La Liga, etc.).
 
-View your app in AI Studio: https://ai.studio/apps/drive/1jWEsGAZxBSaq9kH3z0wD5c3mtAbTvjJn
+## Features
 
-## Run Locally
+- **Real-time Preview:** See changes instantly as you edit.
+- **League Presets:** Custom styles for UCL, PL, La Liga, Ligue 1, and more.
+- **Team Database:** Includes hundreds of teams with accurate colors and logos.
+- **Customization:** Edit team names, short codes, and upload custom logos.
+- **Export:** Download high-resolution PNGs with transparent backgrounds.
+- **Persistence:** Automatically saves your match setup to local storage.
 
-**Prerequisites:**  Node.js
+## Tech Stack
 
+- **Framework:** React 18
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS
+- **Icons:** Lucide React
+- **Build Tool:** Vite
+- **Image Generation:** html2canvas
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## Setup
+
+1. Clone the repository.
+2. Install dependencies: `npm install`
+3. Run development server: `npm run dev`
+4. Build for production: `npm run build`
+
+## Deployment
+
+Ready for deployment on Vercel, Netlify, or GitHub Pages.

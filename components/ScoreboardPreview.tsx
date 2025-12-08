@@ -1,5 +1,4 @@
 
-
 import React, { useRef } from 'react';
 import { MatchState, LeagueTheme, TeamData } from '../types';
 import { UEFALayout, PremierLeagueLayout, LaLigaLayout, Ligue1Layout } from './LeagueLayouts';
@@ -25,6 +24,9 @@ export const ScoreboardPreview: React.FC<PreviewProps> = ({ match, homeTeam, awa
     if (!previewRef.current || !window.html2canvas) return;
 
     try {
+      // Wait for fonts to be ready to avoid text glitching
+      await document.fonts.ready;
+
       // Attempt to find the specific capture area (the scorecard itself)
       const elementToCapture = previewRef.current.querySelector('#scoreboard-capture-area') as HTMLElement || previewRef.current;
 
@@ -33,8 +35,22 @@ export const ScoreboardPreview: React.FC<PreviewProps> = ({ match, homeTeam, awa
         useCORS: true,
         allowTaint: false, // Ensure we don't allow tainted canvas
         backgroundColor: null, // Transparent background
-        imageTimeout: 15000, // Wait longer for external images
+        imageTimeout: 20000, // Wait longer for external images
         logging: true,
+        // Crucial for Vercel/Production: Modify the clone to stop animations and force layout
+        onclone: (clonedDoc: Document) => {
+          const element = clonedDoc.querySelector('#scoreboard-capture-area') as HTMLElement;
+          if (element) {
+            // Stop any fade-in animations so the image isn't invisible/transparent
+            element.style.animation = 'none';
+            element.style.opacity = '1';
+            element.style.transition = 'none';
+            
+            // Force a minimum width on the clone to prevent wrapping on mobile devices
+            element.style.minWidth = 'fit-content';
+            element.style.whiteSpace = 'nowrap';
+          }
+        }
       });
 
       const link = document.createElement('a');
@@ -43,7 +59,7 @@ export const ScoreboardPreview: React.FC<PreviewProps> = ({ match, homeTeam, awa
       link.click();
     } catch (error) {
       console.error("Failed to generate image:", error);
-      alert("Error generating image. The external logo server might be blocking access. Try uploading a custom logo URL or retry.");
+      alert("Error generating image. If using a custom logo, ensure the URL is publicly accessible. Try uploading the file directly instead.");
     }
   };
 

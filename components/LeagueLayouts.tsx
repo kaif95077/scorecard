@@ -1,5 +1,4 @@
 
-
 import React, { useState, useEffect } from 'react';
 import { MatchState, TeamData, LeagueTheme } from '../types';
 import { Trophy } from 'lucide-react';
@@ -90,7 +89,7 @@ export const UEFALayout: React.FC<LayoutProps> = ({ match, homeTeam, awayTeam, t
         />
         
         {/* Scoreboard Container - Includes Status Text for Capture */}
-        <div id="scoreboard-capture-area" className="relative z-10 flex flex-col items-center animate-fade-in-up p-4 rounded-3xl">
+        <div id="scoreboard-capture-area" className="relative z-10 flex flex-col items-center animate-fade-in-up p-10 rounded-3xl min-w-[700px]">
             
             {/* Match Status Text - Centered Above - NOW #DAE700 */}
             {match.matchStatus && (
@@ -147,8 +146,8 @@ export const PremierLeagueLayout: React.FC<LayoutProps> = ({ match, homeTeam, aw
            <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]" />
         </div>
 
-        {/* Capture Container */}
-        <div id="scoreboard-capture-area" className="flex flex-col items-center relative z-10 w-full overflow-visible">
+        {/* Capture Container - Added Padding and Min Width for safety */}
+        <div id="scoreboard-capture-area" className="flex flex-col items-center relative z-10 w-full overflow-visible p-10 min-w-[800px]">
             
             {/* Match Status - Above Bar */}
             {match.matchStatus && (
@@ -208,7 +207,7 @@ export const Ligue1Layout: React.FC<LayoutProps> = ({ match, homeTeam, awayTeam,
         </div>
 
         {/* Capture Area */}
-        <div id="scoreboard-capture-area" className="flex flex-col items-center relative z-10">
+        <div id="scoreboard-capture-area" className="flex flex-col items-center relative z-10 p-10 min-w-[700px]">
             
             {/* Match Status - UEFA Style (Pill) - LIME Background */}
             {match.matchStatus && (
@@ -265,7 +264,7 @@ export const LaLigaLayout: React.FC<LayoutProps> = ({ match, homeTeam, awayTeam,
          </div>
 
          {/* Scoreboard Wrapper for Capture */}
-         <div id="scoreboard-capture-area" className="flex flex-col items-center">
+         <div id="scoreboard-capture-area" className="flex flex-col items-center p-10 min-w-[700px]">
              
              {/* Match Status - Centered above */}
              {match.matchStatus && (
