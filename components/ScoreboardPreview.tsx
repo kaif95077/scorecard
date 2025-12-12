@@ -49,8 +49,10 @@ export const ScoreboardPreview: React.FC<PreviewProps> = ({ match, homeTeam, awa
             element.style.opacity = '1';
             element.style.transition = 'none';
             
-            // Force a minimum width on the clone to prevent wrapping on mobile devices
-            element.style.minWidth = 'fit-content';
+            // Force a fixed width on the clone to prevent wrapping on mobile devices
+            element.style.width = 'fit-content';
+            element.style.minWidth = 'auto'; // Remove explicit min-width to allow fit-content to work
+            element.style.margin = '0 auto'; // Ensure centering
             element.style.whiteSpace = 'nowrap';
           }
         }

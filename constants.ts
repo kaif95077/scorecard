@@ -523,6 +523,25 @@ export const TEAMS: Record<string, TeamData> = {
   'chelsea-w': { id: 'chelsea-w', name: 'Chelsea Women', shortCode: 'CHE', primaryColor: '#034694', logoUrl: 'https://crests.football-data.org/61.svg' },
   'lyon-w': { id: 'lyon-w', name: 'Lyon Féminin', shortCode: 'OL', primaryColor: '#DA291C', logoUrl: 'https://crests.football-data.org/523.svg' },
 
+  // --- ASIAN NATIONAL TEAMS ---
+  'iran': { id: 'iran', name: 'Iran', shortCode: 'IRN', primaryColor: '#DA291C', logoUrl: 'https://crests.football-data.org/768.svg' },
+  'saudi-arabia': { id: 'saudi-arabia', name: 'Saudi Arabia', shortCode: 'KSA', primaryColor: '#006C35', logoUrl: 'https://upload.wikimedia.org/wikipedia/commons/0/0d/Flag_of_Saudi_Arabia.svg' },
+  'australia': { id: 'australia', name: 'Australia', shortCode: 'AUS', primaryColor: '#FFCD00', logoUrl: 'https://crests.football-data.org/767.svg' },
+  'qatar': { id: 'qatar', name: 'Qatar', shortCode: 'QAT', primaryColor: '#8A1538', logoUrl: 'https://upload.wikimedia.org/wikipedia/en/thumb/a/a1/Qatar_Football_Association_logo.svg/1200px-Qatar_Football_Association_logo.svg.png' },
+  'uae': { id: 'uae', name: 'UAE', shortCode: 'UAE', primaryColor: '#00732F', logoUrl: 'https://upload.wikimedia.org/wikipedia/en/thumb/e/eb/United_Arab_Emirates_Football_Association_logo.svg/1200px-United_Arab_Emirates_Football_Association_logo.svg.png' },
+  'iraq': { id: 'iraq', name: 'Iraq', shortCode: 'IRQ', primaryColor: '#007A3D', logoUrl: 'https://upload.wikimedia.org/wikipedia/en/thumb/2/22/Iraq_Football_Association_logo.svg/1200px-Iraq_Football_Association_logo.svg.png' },
+  'uzbekistan': { id: 'uzbekistan', name: 'Uzbekistan', shortCode: 'UZB', primaryColor: '#0091D2', logoUrl: 'https://upload.wikimedia.org/wikipedia/en/thumb/a/a9/Uzbekistan_Football_Association_logo.svg/1200px-Uzbekistan_Football_Association_logo.svg.png' },
+  'china': { id: 'china', name: 'China PR', shortCode: 'CHN', primaryColor: '#EE1C25', logoUrl: 'https://upload.wikimedia.org/wikipedia/en/thumb/6/65/Chinese_Football_Association_logo.svg/1200px-Chinese_Football_Association_logo.svg.png' },
+  'thailand': { id: 'thailand', name: 'Thailand', shortCode: 'THA', primaryColor: '#2D2A4A', logoUrl: 'https://upload.wikimedia.org/wikipedia/en/thumb/6/6d/Thailand_national_football_team_crest.svg/1200px-Thailand_national_football_team_crest.svg.png' },
+  'vietnam': { id: 'vietnam', name: 'Vietnam', shortCode: 'VIE', primaryColor: '#DA251D', logoUrl: 'https://upload.wikimedia.org/wikipedia/commons/2/21/Flag_of_Vietnam.svg' },
+  'myanmar': { id: 'myanmar', name: 'Myanmar', shortCode: 'MYA', primaryColor: '#EA2C2C', logoUrl: 'https://upload.wikimedia.org/wikipedia/commons/8/8c/Flag_of_Myanmar.svg' },
+  'indonesia': { id: 'indonesia', name: 'Indonesia', shortCode: 'IDN', primaryColor: '#FF0000', logoUrl: 'https://upload.wikimedia.org/wikipedia/en/thumb/6/6d/Football_Association_of_Indonesia_logo.svg/1200px-Football_Association_of_Indonesia_logo.svg.png' },
+  'malaysia': { id: 'malaysia', name: 'Malaysia', shortCode: 'MAS', primaryColor: '#FFD100', logoUrl: 'https://upload.wikimedia.org/wikipedia/en/thumb/2/2a/Football_Association_of_Malaysia_logo.svg/1200px-Football_Association_of_Malaysia_logo.svg.png' },
+  'india': { id: 'india', name: 'India', shortCode: 'IND', primaryColor: '#0000FF', logoUrl: 'https://upload.wikimedia.org/wikipedia/en/thumb/6/6e/All_India_Football_Federation_logo.svg/1200px-All_India_Football_Federation_logo.svg.png' },
+  'jordan': { id: 'jordan', name: 'Jordan', shortCode: 'JOR', primaryColor: '#FFFFFF', logoUrl: 'https://upload.wikimedia.org/wikipedia/en/thumb/8/87/Jordan_Football_Association_logo.svg/1200px-Jordan_Football_Association_logo.svg.png' },
+  'bangladesh': { id: 'bangladesh', name: 'Bangladesh', shortCode: 'BAN', primaryColor: '#006A4E', logoUrl: 'https://upload.wikimedia.org/wikipedia/commons/f/f9/Flag_of_Bangladesh.svg' },
+  'palestine': { id: 'palestine', name: 'Palestine', shortCode: 'PLE', primaryColor: '#EE2A35', logoUrl: 'https://upload.wikimedia.org/wikipedia/commons/0/00/Flag_of_Palestine.svg' },
+
   // --- INTERNATIONAL ---
   'argentina': { id: 'argentina', name: 'Argentina', shortCode: 'ARG', primaryColor: '#75AADB', logoUrl: 'https://crests.football-data.org/762.svg' },
   'france': { id: 'france', name: 'France', shortCode: 'FRA', primaryColor: '#002395', logoUrl: 'https://crests.football-data.org/773.svg' },
